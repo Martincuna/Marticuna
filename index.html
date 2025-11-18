@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUHAUS STUDIO S.R.L. - Premium Furniture & Home Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            position: fixed;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            padding: 0.5rem 1.5rem;
+            color: #000;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFA500;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,165,0,0.1) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 165, 0, 0.4);
+        }
+
+        .section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-bg {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #444;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .service-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .advantages-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+
+        .advantages-bg .section-title {
+            color: white;
+        }
+
+        .advantages-bg .section-title::after {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .advantages-bg .section-subtitle {
+            color: #e0e0e0;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .advantage-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .advantage-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .advantage-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+        }
+
+        .advantage-item p {
+            color: #e0e0e0;
+            line-height: 1.8;
+        }
+
+        .process-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .process-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            position: relative;
+            text-align: center;
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+        .process-step p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .process-arrow {
+            font-size: 2.5rem;
+            color: #FFA500;
+            align-self: center;
+        }
+
+        @media (max-width: 968px) {
+            .process-arrow {
+                display: none;
+            }
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-subtitle {
+            color: #e0e0e0;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #FFD700;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 165, 0, 0.4);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FFD700;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            color: #999;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">NUHAUS STUDIO</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#advantages">Why Us</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">☰</div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Living Spaces</h1>
+            <p>Premier furniture solutions and home furnishings excellence in Buenos Aires, delivering sophisticated design and exceptional quality for modern living</p>
+            <a href="#contact" class="cta-button">Start Your Project</a>
+        </div>
+    </section>
+
+    <section id="about" class="section about-bg">
+        <h2 class="section-title">Crafting Excellence Since Day One</h2>
+        <p class="section-subtitle">Your trusted partner in premium furniture and home solutions</p>
+        <div class="about-content">
+            <p>NUHAUS STUDIO S.R.L. has established itself as a distinguished leader in the furniture and home furnishings industry, serving discerning clients throughout Buenos Aires and beyond. Our commitment to excellence drives every project we undertake, from elegant residential spaces to sophisticated commercial environments. We specialize in providing comprehensive furniture solutions that seamlessly blend functionality with aesthetic appeal, ensuring each space reflects the unique vision and lifestyle of our clients.</p>
+            <p style="margin-top: 1.5rem;">With deep roots in the O'Higgins neighborhood of Barrio and a strategic presence in the vibrant Barrio Ciudad de Buenos Aires, we have cultivated strong relationships with leading manufacturers and artisans worldwide. Our extensive portfolio encompasses everything from contemporary home furnishings to cutting-edge electronics and appliances, all curated to meet the highest standards of quality and design. We pride ourselves on our ability to transform ordinary spaces into extraordinary environments that inspire, comfort, and endure.</p>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <h2 class="section-title">Our Specialized Services</h2>
+        <p class="section-subtitle">Comprehensive solutions tailored to your vision</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🛋️</div>
+                <h3>Premium Furniture Retail</h3>
+                <p>We offer an extensive collection of meticulously curated furniture pieces that combine timeless elegance with modern functionality. From luxurious sofas and dining sets to versatile storage solutions, each piece is selected to enhance your living experience. Our retail showroom features exclusive designs from renowned manufacturers, ensuring you have access to the finest furniture that transforms houses into homes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Home Furnishing Solutions</h3>
+                <p>Our wholesale division specializes in providing comprehensive furnishing packages for residential and commercial properties. We work closely with interior designers, architects, and property developers to deliver cohesive design solutions at competitive wholesale prices. Whether furnishing a boutique hotel, modern apartment complex, or executive office space, our team ensures seamless integration of style, comfort, and durability across every element.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Electronics & Appliances</h3>
+                <p>Complementing our furniture expertise, we provide a carefully selected range of premium electronics and home appliances that enhance modern living. From state-of-the-art kitchen appliances to innovative home entertainment systems, we partner with leading technology brands to offer products that combine cutting-edge functionality with sleek design. Our experts guide you through selecting the perfect appliances that integrate seamlessly with your home's aesthetic and lifestyle needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="section advantages-bg">
+        <h2 class="section-title">What Sets Us Apart</h2>
+        <p class="section-subtitle">Experience the NUHAUS difference</p>
+        <div class="advantages-grid">
+            <div class="advantage-item">
+                <h3>Uncompromising Quality Standards</h3>
+                <p>We maintain rigorous quality control measures throughout our entire supply chain, from manufacturer selection to final delivery. Every piece of furniture and appliance that bears our recommendation has undergone thorough inspection and meets our exacting standards. Our partnerships with internationally recognized brands ensure that you receive products built to last, backed by comprehensive warranties and our commitment to your complete satisfaction.</p>
+            </div>
+            <div class="advantage-item">
+                <h3>Personalized Design Consultation</h3>
+                <p>Our experienced design consultants work intimately with each client to understand their unique aesthetic preferences, functional requirements, and budget considerations. We don't believe in one-size-fits-all solutions; instead, we craft personalized recommendations that reflect your individual style while optimizing space utilization and comfort. From initial concept to final installation, our team provides expert guidance every step of the way, ensuring your vision becomes reality.</p>
+            </div>
+            <div class="advantage-item">
+                <h3>Seamless End-to-End Service</h3>
+                <p>From your first consultation through final installation and beyond, we provide comprehensive support that makes furnishing your space effortless and enjoyable. Our logistics team coordinates every detail including delivery scheduling, professional assembly, and placement, while our after-sales support ensures any questions or adjustments are promptly addressed. We handle the complexities so you can focus on enjoying your beautifully appointed space.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="section process-section">
+        <h2 class="section-title">Our Streamlined Process</h2>
+        <p class="section-subtitle">Three simple steps to your dream space</p>
+        <div class="process-container">
+            <div class="process-step">
+                <div class="process-number">1</div>
+                <h3>Discovery & Consultation</h3>
+                <p>We begin with an in-depth consultation to understand your space, style preferences, functional needs, and budget. Our design experts visit your location, take measurements, and discuss your vision to create a comprehensive understanding of your project requirements.</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="process-number">2</div>
+                <h3>Design & Selection</h3>
+                <p>Based on our consultation, we develop tailored recommendations featuring furniture, furnishings, and appliances that perfectly match your specifications. We present detailed proposals with visualizations, specifications, and transparent pricing, allowing you to make informed decisions with confidence.</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="process-number">3</div>
+                <h3>Delivery & Installation</h3>
+                <p>Once you approve the design, our logistics team coordinates prompt delivery and professional installation. We ensure every piece is positioned perfectly, assembled correctly, and meets our quality standards. We don't consider the project complete until you're absolutely delighted with the results.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+        <h2 class="section-title">Let's Create Something Beautiful</h2>
+        <p class="section-subtitle">Reach out today to begin your transformation</p>
+        <div class="contact-container">
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+54 11 xxxx-xxxx">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell Us About Your Project</label>
+                        <textarea id="message" name="message" placeholder="Describe your furnishing needs, space requirements, and any specific preferences..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Your Inquiry</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3><span class="contact-icon">📍</span> Visit Our Showroom</h3>
+                    <p>O'Higgins 1630, Piso 1, Departamento A<br>Barrio, Ciudad de Buenos Aires<br>CP 1426, Argentina</p>
+                </div>
+                <div class="contact-item">
+                    <h3><span class="contact-icon">✉️</span> Email Us</h3>
+                    <p>info@pcstudio.info</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">We typically respond within 24 hours</p>
+                </div>
+                <div class="contact-item">
+                    <h3><span class="contact-icon">🕒</span> Business Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 7:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: By Appointment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 NUHAUS STUDIO S.R.L. All rights reserved. | O'Higgins 1630, Buenos Aires, Argentina</p>
+        <p style="margin-top: 0.5rem;">Premium Furniture & Home Furnishing Solutions</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! We will contact you shortly at the email address provided.');
+            this.reset();
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .advantage-item, .process-step').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
